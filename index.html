@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferdinand Verlandy</title>
+  <meta name="description" content="Portofolio Ferdinand Verlandy, mahasiswa Informatika Universitas Multimedia Nusantara. Web, aplikasi Android, dan game.">
+  <meta name="theme-color" content="#cf0103">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ferdinand Verlandy">
+  <meta property="og:description" content="Web, aplikasi Android, dan game buatan mahasiswa Informatika UMN.">
+  <meta property="og:url" content="https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/">
+  <meta property="og:image" content="https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/img/ferdinand.jpg">
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;700&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#project">Lewati ke project</a>
+
+  <div class="hero" id="atas">
+    <header class="wrap">
+      <a class="brand" href="#atas">Ferdinand Verlandy</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#project">Project</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Ferdinand Verlandy</h1>
+        <p>Mahasiswa Informatika di Universitas Multimedia Nusantara. Saya ikut membuat web, aplikasi Android, dan game.</p>
+        <div class="actions">
+          <a class="btn btn-white" href="#project">Lihat project</a>
+          <a class="btn btn-line" href="https://github.com/Ferdsver">GitHub</a>
+        </div>
+      </div>
+      <img class="portrait" src="img/ferdinand.jpg" width="1000" height="1000" alt="Foto Ferdinand Verlandy mengenakan jas hitam dan dasi" fetchpriority="high">
+    </div>
+  </div>
+
+  <main id="project">
+
+    <section class="cluegg" aria-labelledby="t-cluegg">
+      <div class="wrap split">
+        <div class="copy">
+          <h2 id="t-cluegg">Cluegg</h2>
+          <p class="lead">Belajar fisika, matematika, dan informatika dengan cara memecahkan kasus detektif.</p>
+          <p>Pemain membaca laporan misteri, mencoba simulasi di TKP, menyusun deduksi, lalu menguji pemahamannya di ruang sidang. Ada tiga kasus: gerak parabola, gelombang sinus, dan binary search.</p>
+          <dl>
+            <div><dt>Bagian saya</dt><dd>Evaluasi belajar: pertanyaan cek pemahaman di Briefing dan tes akhir di Sidang</dd></div>
+            <div><dt>Dibuat untuk</dt><dd>Lomba Horizon 2026, Web Development, bersama tim VibeCoders</dd></div>
+            <div><dt>Teknologi</dt><dd>HTML, CSS, JavaScript, Supabase</dd></div>
+          </dl>
+          <a class="btn btn-dark" href="https://cluegg.vercel.app">Buka Cluegg</a>
+        </div>
+        <div class="shots">
+          <img src="img/cluegg-beranda.jpg" width="1280" height="800" loading="lazy" alt="Beranda Cluegg dengan telur besar dan kertas petunjuk">
+          <img src="img/cluegg-kasus.jpg" width="1280" height="800" loading="lazy" alt="Ruang Briefing pada kasus Misteri Tembakan Terjauh">
+        </div>
+      </div>
+    </section>
+
+    <section class="billink" aria-labelledby="t-billink">
+      <div class="wrap split flip">
+        <div class="copy">
+          <h2 id="t-billink">Billink</h2>
+          <p class="lead">Aplikasi Android untuk membagi tagihan makan bersama, sampai rupiah terakhir.</p>
+          <p>Foto struknya, tandai siapa makan apa, lalu pajak dan service ikut terbagi sesuai porsi. Data tersimpan di HP lebih dulu, jadi tetap jalan tanpa internet dan tersinkron sendiri saat online.</p>
+          <dl>
+            <div><dt>Tim</dt><dd>Kelompok 9, tiga orang, untuk mata kuliah Mobile Application Programming</dd></div>
+            <div><dt>Teknologi</dt><dd>Kotlin, Jetpack Compose, Room, CameraX, ML Kit, Supabase</dd></div>
+          </dl>
+        </div>
+
+        <div class="demo">
+          <p class="hint" id="hint">Coba sendiri: ketuk inisial untuk mengubah siapa yang ikut makan.</p>
+          <div class="receipt">
+            <h3>Makan siang</h3>
+            <p class="meta">Contoh struk, bukan data asli</p>
+            <ul id="items" aria-describedby="hint"></ul>
+            <div class="sums" id="sums"></div>
+          </div>
+          <div class="result" aria-live="polite">
+            <div class="bar" id="bar" aria-hidden="true"></div>
+            <ul id="people"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dungeon" aria-labelledby="t-dungeon">
+      <img src="img/dungeon-crawler.png" width="1280" height="720" loading="lazy" alt="Menu utama Dungeon Crawler: kastel malam hari, bulan, dan dua obor bergaya pixel art">
+      <div class="wrap dungeon-text">
+        <div>
+          <h2 id="t-dungeon">Dungeon Crawler</h2>
+          <p class="lead">Game pixel art tentang bertahan hidup lima malam di dalam dungeon.</p>
+        </div>
+        <div>
+          <p>Pemain menjelajahi ruangan, menghadapi gelombang musuh, mengumpulkan koin untuk belanja senjata, lalu melawan bos. Ada inventory, potion, minimap, dan musuh elite dengan skill sendiri.</p>
+          <dl>
+            <div><dt>Tim</dt><dd>Nevan, Osvaldo, dan Ferdinand</dd></div>
+            <div><dt>Teknologi</dt><dd>Unity 6, C#</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="about" id="tentang" aria-labelledby="t-tentang">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="t-tentang">Tentang saya</h2>
+        <p class="lead">Saya kuliah Informatika di Universitas Multimedia Nusantara sejak 2024.</p>
+        <p>Tiga project di atas dikerjakan dalam tim dan masing-masing berjalan di tempat berbeda: browser, HP Android, dan Windows. Di luar itu, latihan praktikum Kotlin saya ada di GitHub.</p>
+      </div>
+      <dl class="stack">
+        <div><dt>Web</dt><dd>HTML, CSS, JavaScript</dd></div>
+        <div><dt>Android</dt><dd>Kotlin, Jetpack Compose</dd></div>
+        <div><dt>Game</dt><dd>Unity, C#</dd></div>
+        <div><dt>Data</dt><dd>Supabase, PostgreSQL, Room</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <footer id="kontak">
+    <div class="wrap">
+      <h2>Mari terhubung</h2>
+      <p>Kode dan project terbaru saya ada di GitHub.</p>
+      <a class="btn btn-white" href="https://github.com/Ferdsver">github.com/Ferdsver</a>
+      <p class="fine">© 2026 Ferdinand Verlandy <a href="#atas">Kembali ke atas</a></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
