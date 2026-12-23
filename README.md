@@ -1,11 +1,12 @@
 # Portofolio Ferdinand Verlandy
 
-Website portofolio dengan HTML, CSS, dan JavaScript murni, disajikan lewat GitHub Pages:
+Website portofolio satu halaman dengan HTML, CSS, dan JavaScript murni:
 https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/
 
 - `index.html`: isi halaman
-- `css/style.css`: tampilan
-- `js/main.js`: demo split bill Billink
-- `img/`: foto dan tangkapan layar project
+- `style.css`: tampilan; semua warna dan jarak ada di `:root`
+- `script.js`: interaksi; isi modal proyek ada di `PROJECTS`
+- `404.html`: halaman untuk alamat yang salah
+- `img/`: foto dan gambar proyek
 
-Tidak ada proses build. Buka `index.html` langsung di browser untuk melihatnya.
+Tidak ada proses build. Cari `GANTI` di `index.html` dan `script.js` untuk bagian yang masih perlu dilengkapi.

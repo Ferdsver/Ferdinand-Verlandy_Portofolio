@@ -3,139 +3,393 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ferdinand Verlandy</title>
-  <meta name="description" content="Portofolio Ferdinand Verlandy, mahasiswa Informatika Universitas Multimedia Nusantara. Web, aplikasi Android, dan game.">
-  <meta name="theme-color" content="#cf0103">
+  <title>Ferdinand Verlandy — Mahasiswa Informatika</title>
+  <meta name="description" content="Portofolio Ferdinand Verlandy, mahasiswa Informatika Universitas Multimedia Nusantara di Banten, Indonesia. Web, aplikasi Android, game, data, dan desain.">
+  <meta name="author" content="Ferdinand Verlandy">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Ferdinand Verlandy">
-  <meta property="og:description" content="Web, aplikasi Android, dan game buatan mahasiswa Informatika UMN.">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Ferdinand Verlandy — Mahasiswa Informatika">
+  <meta property="og:description" content="Web, aplikasi Android, game, data, dan desain. Terbuka untuk magang dan proyek di berbagai bidang IT.">
   <meta property="og:url" content="https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/">
-  <meta property="og:image" content="https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/img/ferdinand.jpg">
+  <meta property="og:image" content="https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ferdinand Verlandy",
+    "url": "https://ferdsver.github.io/Ferdinand-Verlandy_Portofolio/",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Universitas Multimedia Nusantara" },
+    "sameAs": [
+      "https://www.linkedin.com/in/ferdinand-verlandy-557a19324/",
+      "https://github.com/Ferdsver",
+      "https://www.instagram.com/ferdsver"
+    ]
+  }
+  </script>
+
+  <!-- Dijalankan sebelum halaman digambar supaya tema tidak berkedip -->
+  <script>
+    (function (root) {
+      var saved;
+      try { saved = localStorage.getItem("tema"); } catch (e) {}
+      root.dataset.theme = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.classList.add("js");
+      // Kalau script.js gagal dimuat, tampilkan semua konten tanpa animasi
+      setTimeout(function () { if (!window.siap) root.classList.remove("js"); }, 2500);
+    })(document.documentElement);
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=JetBrains+Mono:wght@400;700&family=Pixelify+Sans:wght@500&family=Space+Grotesk:wght@700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400..700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#project">Lewati ke project</a>
+  <a class="skip-link" href="#konten">Lewati ke konten utama</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-  <div class="hero" id="atas">
-    <header class="wrap">
-      <a class="brand" href="#atas">Ferdinand Verlandy</a>
-      <nav aria-label="Navigasi utama">
-        <a href="#project">Project</a>
-        <a href="#tentang">Tentang</a>
-        <a href="#kontak">Kontak</a>
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a class="navbar__brand" href="#top" aria-label="Ferdinand Verlandy, kembali ke atas">Ferdinand Verlandy</a>
+
+      <nav class="menu" id="menu" aria-label="Navigasi utama">
+        <ul class="menu__list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li class="menu__cta"><a class="btn btn--primary" href="#contact">Let's talk</a></li>
+        </ul>
+        <p class="menu__foot"><a href="mailto:fverlandy@gmail.com">fverlandy@gmail.com</a></p>
       </nav>
-    </header>
 
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>Ferdinand Verlandy</h1>
-        <p>Mahasiswa Informatika di Universitas Multimedia Nusantara. Saya ikut membuat web, aplikasi Android, dan game.</p>
-        <div class="actions">
-          <a class="btn btn-white" href="#project">Lihat project</a>
-          <a class="btn btn-line" href="https://github.com/Ferdsver">GitHub</a>
-        </div>
+      <div class="navbar__tools">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap">
+          <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+          <span class="menu-toggle__bars" aria-hidden="true"></span>
+        </button>
       </div>
-      <img class="portrait" src="img/ferdinand.jpg" width="1000" height="1000" alt="Foto Ferdinand Verlandy mengenakan jas hitam dan dasi" fetchpriority="high">
     </div>
-  </div>
+  </header>
 
-  <main id="project">
+  <main id="konten" tabindex="-1">
 
-    <section class="cluegg" aria-labelledby="t-cluegg">
-      <div class="wrap split">
-        <div class="copy">
-          <h2 id="t-cluegg">Cluegg</h2>
-          <p class="lead">Belajar fisika, matematika, dan informatika dengan cara memecahkan kasus detektif.</p>
-          <p>Pemain membaca laporan misteri, mencoba simulasi di TKP, menyusun deduksi, lalu menguji pemahamannya di ruang sidang. Ada tiga kasus: gerak parabola, gelombang sinus, dan binary search.</p>
-          <dl>
-            <div><dt>Bagian saya</dt><dd>Evaluasi belajar: pertanyaan cek pemahaman di Briefing dan tes akhir di Sidang</dd></div>
-            <div><dt>Dibuat untuk</dt><dd>Lomba Horizon 2026, Web Development, bersama tim VibeCoders</dd></div>
-            <div><dt>Teknologi</dt><dd>HTML, CSS, JavaScript, Supabase</dd></div>
-          </dl>
-          <a class="btn btn-dark" href="https://cluegg.vercel.app">Buka Cluegg</a>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container grid hero__inner">
+        <div class="hero__text">
+          <p class="status" data-reveal><span class="status__dot" aria-hidden="true"></span>Available for work</p>
+          <h1 class="hero__title" id="hero-title" data-reveal>
+            <span class="hero__name">Ferdinand Verlandy</span>
+            <span class="hero__role">Mahasiswa <em>Informatika</em></span>
+          </h1>
+          <p class="hero__lead" data-reveal>Saya membangun web, aplikasi Android, dan game, dari tampilan sampai datanya.</p>
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--primary" href="#work">Lihat Karya</a>
+            <a class="btn btn--ghost" href="#contact">Hubungi</a>
+          </div>
         </div>
-        <div class="shots">
-          <img src="img/cluegg-beranda.jpg" width="1280" height="800" loading="lazy" alt="Beranda Cluegg dengan telur besar dan kertas petunjuk">
-          <img src="img/cluegg-kasus.jpg" width="1280" height="800" loading="lazy" alt="Ruang Briefing pada kasus Misteri Tembakan Terjauh">
+
+        <!-- Hiasan: ketiga gambar muncul lagi lengkap dengan alt di bagian Work -->
+        <div class="collage" id="collage" aria-hidden="true">
+          <img class="collage__game" src="img/dungeon-crawler.png" width="1280" height="720" alt="">
+          <img class="collage__web" src="img/cluegg-simulasi.jpg" width="1280" height="800" alt="">
+          <img class="collage__phone" src="img/billink-1.png" width="500" height="960" alt="">
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="hero__meta" data-reveal>
+          <div><dt>Lokasi</dt><dd>Banten, Indonesia</dd></div>
+          <div><dt>Terbuka untuk</dt><dd>Magang &amp; proyek IT</dd></div>
+          <div><dt>Kampus</dt><dd>Informatika UMN, semester 5</dd></div>
+          <div><dt>Waktu setempat</dt><dd><time id="clock">Jakarta, WIB</time></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container grid">
+        <figure class="about__photo" data-reveal>
+          <img src="img/potret.jpg" width="960" height="1200" loading="lazy" alt="Potret hitam putih Ferdinand Verlandy mengenakan jas dan dasi">
+        </figure>
+
+        <div class="about__text">
+          <h2 class="display" id="about-title" data-reveal>Saya belajar paling cepat saat membangun sesuatu yang bisa dipakai.</h2>
+          <div class="prose" data-reveal>
+            <p>Saya mahasiswa S1 Informatika di Universitas Multimedia Nusantara. Sejauh ini saya sudah ikut membuat situs belajar, aplikasi pembagi tagihan, dan game dungeon, masing-masing dengan teknologi yang berbeda.</p>
+            <p>Di luar kode, saya merancang materi visual di Byte UMN dan membantu perlengkapan acara di Maxima UMN. Dari sana saya terbiasa bekerja lintas divisi dengan tenggat yang nyata.</p>
+            <p>Saya terbuka untuk berbagai bidang IT dan senang belajar hal baru di setiap proyek. Bahasa Inggris saya IELTS 8.0.</p>
+          </div>
+
+          <!-- GANTI: perbarui angka saat bertambah -->
+          <dl class="stats" data-reveal>
+            <div><dt>Tahun belajar koding</dt><dd><span data-count="2">2</span>+</dd></div>
+            <div><dt>Proyek tim yang selesai</dt><dd><span data-count="3">3</span></dd></div>
+            <div><dt>Organisasi kampus</dt><dd><span data-count="2">2</span></dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <section class="billink" aria-labelledby="t-billink">
-      <div class="wrap split flip">
-        <div class="copy">
-          <h2 id="t-billink">Billink</h2>
-          <p class="lead">Aplikasi Android untuk membagi tagihan makan bersama, sampai rupiah terakhir.</p>
-          <p>Foto struknya, tandai siapa makan apa, lalu pajak dan service ikut terbagi sesuai porsi. Data tersimpan di HP lebih dulu, jadi tetap jalan tanpa internet dan tersinkron sendiri saat online.</p>
-          <dl>
-            <div><dt>Tim</dt><dd>Kelompok 9, tiga orang, untuk mata kuliah Mobile Application Programming</dd></div>
-            <div><dt>Teknologi</dt><dd>Kotlin, Jetpack Compose, Room, CameraX, ML Kit, Supabase</dd></div>
-          </dl>
-        </div>
+    <!-- ============ SELECTED WORK ============
+         Isi modal setiap proyek ada di script.js, bagian PROJECTS -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="container work__head">
+        <h2 class="display" id="work-title" data-reveal>Selected Work</h2>
+        <p data-reveal>Tiga proyek, tiga platform: browser, Android, dan Windows.</p>
+      </div>
 
-        <div class="demo">
-          <p class="hint" id="hint">Coba sendiri: ketuk inisial untuk mengubah siapa yang ikut makan.</p>
-          <div class="receipt">
-            <h3>Makan siang</h3>
-            <p class="meta">Contoh struk, bukan data asli</p>
-            <ul id="items" aria-describedby="hint"></ul>
-            <div class="sums" id="sums"></div>
+      <article class="project project--cluegg" id="cluegg" aria-labelledby="t-cluegg">
+        <div class="container grid">
+          <div class="project__media shots" data-reveal>
+            <button type="button" class="zoom" data-project="cluegg" aria-haspopup="dialog" aria-label="Lihat detail Cluegg">
+              <img src="img/cluegg-beranda.jpg" width="1280" height="800" loading="lazy" alt="Beranda Cluegg dengan telur besar dan kertas petunjuk">
+            </button>
+            <img src="img/cluegg-simulasi.jpg" width="1280" height="800" loading="lazy" alt="Simulasi Cluegg: tiga lintasan bola meriam dengan sudut berbeda">
           </div>
-          <div class="result" aria-live="polite">
-            <div class="bar" id="bar" aria-hidden="true"></div>
-            <ul id="people"></ul>
+          <div class="project__text" data-reveal>
+            <p class="project__no" aria-hidden="true">01</p>
+            <h3 id="t-cluegg">Cluegg</h3>
+            <p class="project__lead">Platform belajar sains yang dimainkan seperti kasus detektif.</p>
+            <dl class="facts">
+              <div><dt>Bidang</dt><dd>Web, 2026</dd></div>
+              <div><dt>Peran</dt><dd>Evaluasi belajar: soal cek pemahaman dan tes akhir</dd></div>
+              <div><dt>Tools</dt><dd>HTML, CSS, JavaScript, Supabase</dd></div>
+            </dl>
+            <div class="project__actions">
+              <button class="btn btn--ghost" type="button" data-project="cluegg" aria-haspopup="dialog">Lihat detail<span class="visually-hidden"> Cluegg</span></button>
+              <a class="text-btn" href="https://cluegg.vercel.app" target="_blank" rel="noopener">Buka situsnya</a>
+            </div>
           </div>
+        </div>
+      </article>
+
+      <article class="project project--billink" id="billink" aria-labelledby="t-billink">
+        <div class="container grid">
+          <div class="project__text" data-reveal>
+            <p class="project__no" aria-hidden="true">02</p>
+            <h3 id="t-billink">Billink</h3>
+            <p class="project__lead">Foto struknya, tandai siapa makan apa, tagihan terbagi sampai rupiah terakhir.</p>
+            <dl class="facts">
+              <div><dt>Bidang</dt><dd>Aplikasi Android, 2026</dd></div>
+              <div><dt>Peran</dt><dd>UI aplikasi, logika, dan data</dd></div>
+              <div><dt>Tools</dt><dd>Kotlin, Jetpack Compose, Room, Supabase</dd></div>
+            </dl>
+            <div class="project__actions">
+              <button class="btn btn--ghost" type="button" data-project="billink" aria-haspopup="dialog">Lihat detail<span class="visually-hidden"> Billink</span></button>
+            </div>
+          </div>
+          <div class="project__media phones" data-reveal>
+            <img src="img/billink-1.png" width="500" height="960" loading="lazy" alt="Ilustrasi layar Billink: total Rp124.740 terbagi untuk tiga orang">
+            <img src="img/billink-2.png" width="500" height="960" loading="lazy" alt="Ilustrasi struk Billink dengan nama orang di bawah setiap item">
+          </div>
+        </div>
+      </article>
+
+      <article class="project project--dungeon" id="dungeon" aria-labelledby="t-dungeon">
+        <button type="button" class="zoom" data-project="dungeon" aria-haspopup="dialog" aria-label="Lihat detail Dungeon Crawler">
+          <img src="img/dungeon-crawler.png" width="1280" height="720" loading="lazy" alt="Menu utama Dungeon Crawler bergaya pixel art dengan kastel di malam hari">
+        </button>
+        <div class="container grid">
+          <div class="project__text" data-reveal>
+            <p class="project__no" aria-hidden="true">03</p>
+            <h3 id="t-dungeon">Dungeon Crawler</h3>
+            <p class="project__lead">Bertahan hidup lima malam di dungeon bergaya pixel art.</p>
+          </div>
+          <div class="project__side" data-reveal>
+            <dl class="facts">
+              <div><dt>Bidang</dt><dd>Game Windows, 2026</dd></div>
+              <div><dt>Peran</dt><dd>Gameplay, kode, visual, dan UI</dd></div>
+              <div><dt>Tools</dt><dd>Unity 6, C#</dd></div>
+            </dl>
+            <div class="project__actions">
+              <button class="btn btn--ghost" type="button" data-project="dungeon" aria-haspopup="dialog">Lihat detail<span class="visually-hidden"> Dungeon Crawler</span></button>
+              <a class="btn btn--primary" href="https://nevan-anderton-lie.itch.io/dungeon-crawler" target="_blank" rel="noopener">Download game</a>
+              <span class="project__note">Windows, 87 MB, di itch.io</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section skills" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="display" id="skills-title" data-reveal>Bidang yang sudah saya coba</h2>
+        <ul class="fields">
+          <li data-reveal><h3>Web</h3><p>HTML, CSS, JavaScript</p><a href="#cluegg">Cluegg</a><img src="img/cluegg-beranda.jpg" width="1280" height="800" loading="lazy" alt=""></li>
+          <li data-reveal><h3>Mobile</h3><p>Kotlin, Java, Jetpack Compose</p><a href="#billink">Billink</a><img src="img/billink.jpg" width="1280" height="800" loading="lazy" alt=""></li>
+          <li data-reveal><h3>Game</h3><p>Unity, C#, pixel art</p><a href="#dungeon">Dungeon Crawler</a><img src="img/dungeon-crawler.png" width="1280" height="720" loading="lazy" alt=""></li>
+          <li data-reveal><h3>Data</h3><p>SQL, Supabase, Room, struktur data</p><a href="#cluegg">Cluegg</a><img src="img/cluegg-simulasi.jpg" width="1280" height="800" loading="lazy" alt=""></li>
+          <li data-reveal><h3>Desain</h3><p>Desain grafis, komunikasi visual, HCI &amp; usability</p><a href="#experience">Byte UMN</a></li>
+        </ul>
+      </div>
+
+      <div class="marquee" id="marquee">
+        <div class="marquee__track">
+          <ul>
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Kotlin</li><li>Java</li><li>Jetpack Compose</li><li>Unity</li><li>C#</li><li>Supabase</li><li>SQL</li><li>Git</li><li>GitHub</li><li>UML</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="dungeon" aria-labelledby="t-dungeon">
-      <img src="img/dungeon-crawler.png" width="1280" height="720" loading="lazy" alt="Menu utama Dungeon Crawler: kastel malam hari, bulan, dan dua obor bergaya pixel art">
-      <div class="wrap dungeon-text">
-        <div>
-          <h2 id="t-dungeon">Dungeon Crawler</h2>
-          <p class="lead">Game pixel art tentang bertahan hidup lima malam di dalam dungeon.</p>
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section experience" id="experience" aria-labelledby="exp-title">
+      <div class="container grid">
+        <h2 class="display experience__title" id="exp-title" data-reveal>Experience</h2>
+        <ol class="timeline">
+          <li data-reveal>
+            <p class="timeline__when">Nov 2026</p>
+            <div>
+              <h3>Peserta, Horizon 2026 Web Development</h3>
+              <p class="timeline__org">Tim VibeCoders</p>
+              <p>Membuat Cluegg bersama dua rekan. Saya menyusun evaluasi belajarnya: pertanyaan cek pemahaman di Briefing dan tes akhir di Sidang.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <p class="timeline__when">2026</p>
+            <div>
+              <h3>Staf Divisi Perlengkapan</h3>
+              <p class="timeline__org">Maxima UMN</p>
+              <p>Menyiapkan dan menata dekorasi serta perlengkapan acara, dan memastikan semuanya siap sebelum acara dimulai.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <!-- GANTI: tulis periode di Byte UMN, mis. "2025 – 2026" -->
+            <p class="timeline__when">Organisasi</p>
+            <div>
+              <h3>Staf Divisi Visual, Desain Grafis</h3>
+              <p class="timeline__org">Byte UMN</p>
+              <p>Merancang materi visual untuk publikasi dan kegiatan organisasi, serta menyelaraskan kebutuhan dengan divisi lain agar desain selesai tepat waktu.</p>
+            </div>
+          </li>
+          <li data-reveal>
+            <p class="timeline__when">2024 – 2028</p>
+            <div>
+              <h3>S1 Informatika</h3>
+              <p class="timeline__org">Universitas Multimedia Nusantara</p>
+              <p>IPK 3,47 dari 4,00. Mata kuliah yang paling relevan: Interaksi Manusia &amp; Komputer, Pemrograman Web, Basis Data, dan Rekayasa Perangkat Lunak.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============
+         Bagian ini disembunyikan sampai ada kutipan asli.
+         GANTI: isi kutipan, nama, dan peran (dengan izin orangnya), lalu hapus atribut "hidden". -->
+    <section class="section quotes" id="testimonials" aria-labelledby="quotes-title" hidden>
+      <div class="container">
+        <h2 class="visually-hidden" id="quotes-title">Testimoni</h2>
+        <div class="quotes__slides" id="quotes" aria-live="polite">
+          <figure><blockquote>Tulis kutipan pertama di sini.</blockquote><figcaption>Nama, peran</figcaption></figure><!-- GANTI -->
+          <figure><blockquote>Tulis kutipan kedua di sini.</blockquote><figcaption>Nama, peran</figcaption></figure><!-- GANTI -->
+          <figure><blockquote>Tulis kutipan ketiga di sini.</blockquote><figcaption>Nama, peran</figcaption></figure><!-- GANTI -->
         </div>
-        <div>
-          <p>Pemain menjelajahi ruangan, menghadapi gelombang musuh, mengumpulkan koin untuk belanja senjata, lalu melawan bos. Ada inventory, potion, minimap, dan musuh elite dengan skill sendiri.</p>
-          <dl>
-            <div><dt>Tim</dt><dd>Nevan, Osvaldo, dan Ferdinand</dd></div>
-            <div><dt>Teknologi</dt><dd>Unity 6, C#</dd></div>
-          </dl>
+        <div class="quotes__nav">
+          <button class="icon-btn" type="button" data-quote="-1" aria-label="Kutipan sebelumnya"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <span id="quote-pos">1 / 3</span>
+          <button class="icon-btn" type="button" data-quote="1" aria-label="Kutipan berikutnya"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container grid">
+        <div class="contact__intro">
+          <h2 class="contact__title" id="contact-title" data-reveal>Let's work together</h2>
+          <p data-reveal>Punya posisi magang, proyek kecil, atau sekadar pertanyaan? Tulis saja.</p>
+          <div class="contact__email" data-reveal>
+            <a href="mailto:fverlandy@gmail.com" id="email">fverlandy@gmail.com</a>
+            <button class="icon-btn" id="copy-email" type="button" aria-label="Salin alamat email"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-3a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></svg></button>
+          </div>
+          <ul class="contact__social" data-reveal>
+            <li><a href="https://www.linkedin.com/in/ferdinand-verlandy-557a19324/" target="_blank" rel="noopener me">LinkedIn <span>ferdinand-verlandy</span></a></li>
+            <li><a href="https://github.com/Ferdsver" target="_blank" rel="noopener me">GitHub <span>Ferdsver</span></a></li>
+            <li><a href="https://www.instagram.com/ferdsver" target="_blank" rel="noopener me">Instagram <span>@ferdsver</span></a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" novalidate data-reveal>
+          <div class="field">
+            <label for="name">Nama</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="field__error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="mail">Email</label>
+            <input id="mail" name="mail" type="email" autocomplete="email" inputmode="email" required aria-describedby="mail-error">
+            <p class="field__error" id="mail-error"></p>
+          </div>
+          <div class="field">
+            <label for="message">Pesan</label>
+            <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+            <p class="field__error" id="message-error"></p>
+          </div>
+          <button class="btn btn--primary" type="submit">Tulis di aplikasi email</button>
+          <p class="form__note">Pesan ini akan terbuka di aplikasi email Anda, siap dikirim.</p>
+        </form>
       </div>
     </section>
   </main>
 
-  <section class="about" id="tentang" aria-labelledby="t-tentang">
-    <div class="wrap about-grid">
-      <div>
-        <h2 id="t-tentang">Tentang saya</h2>
-        <p class="lead">Saya kuliah Informatika di Universitas Multimedia Nusantara sejak 2024.</p>
-        <p>Tiga project di atas dikerjakan dalam tim dan masing-masing berjalan di tempat berbeda: browser, HP Android, dan Windows. Di luar itu, latihan praktikum Kotlin saya ada di GitHub.</p>
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Ferdinand Verlandy</p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/ferdinand-verlandy-557a19324/" target="_blank" rel="noopener me">LinkedIn</a></li>
+        <li><a href="https://github.com/Ferdsver" target="_blank" rel="noopener me">GitHub</a></li>
+        <li><a href="https://www.instagram.com/ferdsver" target="_blank" rel="noopener me">Instagram</a></li>
+      </ul>
+      <div class="footer__tools">
+        <button class="text-btn" id="grid-toggle" type="button" aria-pressed="false">Lihat grid</button>
+        <a class="icon-btn" href="#top" aria-label="Kembali ke atas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
       </div>
-      <dl class="stack">
-        <div><dt>Web</dt><dd>HTML, CSS, JavaScript</dd></div>
-        <div><dt>Android</dt><dd>Kotlin, Jetpack Compose</dd></div>
-        <div><dt>Game</dt><dd>Unity, C#</dd></div>
-        <div><dt>Data</dt><dd>Supabase, PostgreSQL, Room</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <footer id="kontak">
-    <div class="wrap">
-      <h2>Mari terhubung</h2>
-      <p>Kode dan project terbaru saya ada di GitHub.</p>
-      <a class="btn btn-white" href="https://github.com/Ferdsver">github.com/Ferdsver</a>
-      <p class="fine">© 2026 Ferdinand Verlandy <a href="#atas">Kembali ke atas</a></p>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <!-- ============ MODAL PROYEK ============ -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal__panel">
+      <button class="icon-btn modal__close" id="modal-close" type="button" autofocus aria-label="Tutup detail proyek"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <img id="modal-image" alt="" width="1280" height="800">
+      <div class="modal__body">
+        <p class="modal__meta" id="modal-meta"></p>
+        <h2 id="modal-title"></h2>
+        <dl>
+          <div><dt>Masalah</dt><dd id="modal-problem"></dd></div>
+          <div><dt>Peran</dt><dd id="modal-role"></dd></div>
+          <div><dt>Hasil</dt><dd id="modal-result"></dd></div>
+          <div><dt>Tools</dt><dd id="modal-tools"></dd></div>
+        </dl>
+        <div class="modal__foot">
+          <a class="btn btn--primary" id="modal-link" target="_blank" rel="noopener"></a>
+          <p id="modal-nolink">Belum ada tautan publik.</p>
+          <button class="text-btn" id="modal-next" type="button">Proyek berikutnya</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="grid-overlay" id="grid-overlay" aria-hidden="true" hidden><div class="container grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
