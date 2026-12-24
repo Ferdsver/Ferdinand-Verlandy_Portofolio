@@ -10,7 +10,7 @@ const PROJECTS = {
     meta: "Web, 2026",
     problem: "Konsep fisika, matematika, dan informatika sulit dipahami kalau hanya dibaca. Pelajar perlu cara untuk mencoba konsepnya sendiri.",
     role: "Anggota tim VibeCoders. Menyusun evaluasi belajar: pertanyaan cek pemahaman di Briefing dan tes akhir di Sidang.",
-    result: "Tiga kasus yang bisa dimainkan penuh di browser, dari HP sampai desktop. Dibuat untuk lomba Horizon 2026.",
+    result: "Tiga kasus yang bisa dimainkan penuh di browser, dari HP sampai desktop. Finalis lomba Horizon 2026 Web Development.",
     tools: "HTML, CSS, JavaScript, Supabase",
     link: "https://cluegg.vercel.app",
     linkText: "Buka Cluegg",
