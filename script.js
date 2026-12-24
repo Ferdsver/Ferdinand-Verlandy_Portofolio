@@ -24,8 +24,8 @@ const PROJECTS = {
     role: "Mengerjakan UI aplikasi serta logika dan datanya, dalam tim tiga orang untuk mata kuliah Mobile Application Programming.",
     result: "Aplikasi dengan pemindai struk, pembagian yang selalu pas sampai rupiah terakhir, dan mode offline yang tersinkron otomatis. Gambar di atas adalah ilustrasi dengan data contoh.",
     tools: "Kotlin, Jetpack Compose, Room, CameraX, ML Kit, Supabase",
-    link: "", // GANTI: tautan repo atau APK
-    linkText: "Lihat Billink",
+    link: "https://drive.google.com/file/d/12ws_z8Y37yngr89vX2WCm6_LbUsytI8U/view",
+    linkText: "Tonton video demo",
   },
   dungeon: {
     title: "Dungeon Crawler",
